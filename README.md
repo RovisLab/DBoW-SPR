@@ -1,1 +1,1 @@
-# ContinualLearning_LoopClosure
+# DBoW+SPR
