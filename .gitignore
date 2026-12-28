@@ -1,0 +1,9 @@
+build/
+data/
+results/
+__pycache__/
+*.pyc
+*.dbow3
+.vscode/
+.idea/
+.DS_Store

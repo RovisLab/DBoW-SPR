@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "frozen_threshold": 0.7,
+  "datasets": {
+    "kitti": {
+      "pose_format": "kitti",
+      "gt_dist_threshold": 10.0,
+      "score_threshold": 0.58,
+      "sequences": [
+        {"images": "kitti/sequences/00/image_0", "poses": "kitti/poses/00.txt"},
+        {"images": "kitti/sequences/04/image_0", "poses": "kitti/poses/04.txt"},
+        {"images": "kitti/sequences/05/image_0", "poses": "kitti/poses/05.txt"},
+        {"images": "kitti/sequences/07/image_0", "poses": "kitti/poses/07.txt"}
+      ]
+    },
+    "tum": {
+      "pose_format": "tum",
+      "gt_dist_threshold": 1.5,
+      "score_threshold": 0.45,
+      "sequences": [
+        {"images": "tum/rgbd_dataset_freiburg3_long_office_household/rgb", "poses": "tum/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt"},
+        {"images": "tum/rgbd_dataset_freiburg1_floor/rgb", "poses": "tum/rgbd_dataset_freiburg1_floor/groundtruth.txt"},
+        {"images": "tum/rgbd_dataset_freiburg1_desk/rgb", "poses": "tum/rgbd_dataset_freiburg1_desk/groundtruth.txt"},
+        {"images": "tum/rgbd_dataset_freiburg2_desk/rgb", "poses": "tum/rgbd_dataset_freiburg2_desk/groundtruth.txt"}
+      ]
+    },
+    "euroc": {
+      "pose_format": "euroc",
+      "gt_dist_threshold": 2.0,
+      "score_threshold": 0.5,
+      "sequences": [
+        {"images": "euroc/MH_01_easy/mav0/cam0/data", "poses": "euroc/MH_01_easy/mav0/state_groundtruth_estimate0/data.csv"},
+        {"images": "euroc/MH_02_easy/mav0/cam0/data", "poses": "euroc/MH_02_easy/mav0/state_groundtruth_estimate0/data.csv"},
+        {"images": "euroc/MH_03_medium/mav0/cam0/data", "poses": "euroc/MH_03_medium/mav0/state_groundtruth_estimate0/data.csv"},
+        {"images": "euroc/MH_05_difficult/mav0/cam0/data", "poses": "euroc/MH_05_difficult/mav0/state_groundtruth_estimate0/data.csv"}
+      ]
+    },
+    "4seasons": {
+      "pose_format": "4seasons",
+      "gt_dist_threshold": 10.0,
+      "score_threshold": 0.58,
+      "sequences": [
+        {"images": "4seasons/recording_2020-12-22_12-04-35/undistorted_images/cam0_subset", "poses": "4seasons/recording_2020-12-22_12-04-35/GNSSPoses.txt"},
+        {"images": "4seasons/recording_2020-03-26_13-32-55/undistorted_images/cam0_subset", "poses": "4seasons/recording_2020-03-26_13-32-55/GNSSPoses.txt"},
+        {"images": "4seasons/recording_2020-03-24_17-36-22/undistorted_images/cam0_subset", "poses": "4seasons/recording_2020-03-24_17-36-22/GNSSPoses.txt"},
+        {"images": "4seasons/recording_2020-10-08_09-30-57/undistorted_images/cam0_subset", "poses": "4seasons/recording_2020-10-08_09-30-57/GNSSPoses.txt"}
+      ]
+    }
+  }
+}

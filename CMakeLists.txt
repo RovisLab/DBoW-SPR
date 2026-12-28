@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.10)
+project(DBoW_SPR LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(OpenCV REQUIRED)
+
+file(GLOB DBOW3_SOURCES ${PROJECT_SOURCE_DIR}/thirdparty/DBoW3/*.cpp ${PROJECT_SOURCE_DIR}/thirdparty/DBoW3/*.c)
+add_library(DBoW3 STATIC ${DBOW3_SOURCES})
+target_include_directories(DBoW3 PUBLIC ${PROJECT_SOURCE_DIR}/thirdparty/DBoW3 ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(DBoW3 PUBLIC ${OpenCV_LIBS})
+
+add_executable(dbow_spr src/main.cpp src/spr.cpp src/dataset.cpp src/evaluation.cpp src/results.cpp)
+target_include_directories(dbow_spr PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(dbow_spr PRIVATE DBoW3)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.1)
+  target_link_libraries(dbow_spr PRIVATE stdc++fs)
+endif()
+if(MSVC)
+  target_compile_definitions(DBoW3 PRIVATE _CRT_SECURE_NO_WARNINGS)
+  target_compile_definitions(dbow_spr PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+set_target_properties(dbow_spr PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
